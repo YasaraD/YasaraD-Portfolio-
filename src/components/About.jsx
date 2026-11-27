@@ -123,7 +123,7 @@ export default function About() {
             <div className="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 flex items-center justify-between group">
               <div>
                 <div className="text-xs font-semibold text-white">Seeking Full-Time Graduate Opportunities</div>
-                <div className="text-[11px] text-zinc-400">Data Science • Machine Learning • Full-Stack</div>
+                <div className="text-[11px] text-zinc-400">Data Analytics • Machine Learning • Business Intelligence</div>
               </div>
               <a
                 href="#contact"

@@ -265,7 +265,14 @@ export const educationData = [
     period: "Sep 2026 – Present",
     honours: "In Progress",
     badge: "Professional Finance",
-    description: "Building foundational competencies in management accounting, financial analysis, business economics, and organizational ethics."
+    description: "Building foundational competencies in management accounting, financial analysis, business economics, and organizational ethics.",
+    modulesLabel: "Studying Modules",
+    modules: [
+      "BA1: Fundamentals of Business Economics",
+      "BA2: Fundamentals of Management Accounting",
+      "BA3: Fundamentals of Financial Accounting",
+      "BA4: Fundamentals of Ethics, Corporate Governance and Business Law"
+    ]
   },
   {
     institution: "Richmond College, Galle",

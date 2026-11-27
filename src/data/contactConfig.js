@@ -11,7 +11,7 @@ export const contactConfig = {
   /* ── Identity ─────────────────────────────────────────────── */
   name: "Yasara Dissanayake",
   shortName: "Yasara",
-  title: "ML Engineer & Full-Stack Developer",
+  title: "AI & ML Engineer • Data Analytics",
   status: "Open to Graduate Roles · Available Now",
 
   /* ── Location ─────────────────────────────────────────────── */

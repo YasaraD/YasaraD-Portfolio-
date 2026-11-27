@@ -96,17 +96,17 @@ export default function Education() {
                     {edu.description}
                   </p>
 
-                  {/* Westminster Modules */}
+                  {/* Modules */}
                   {edu.modules && (
                     <div className="mt-5 pt-4 border-t border-zinc-800/80">
                       <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
-                        Specialized Modules
+                        {edu.modulesLabel || "Specialized Modules"}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {edu.modules.map((mod) => (
                           <span
                             key={mod}
-                            className="px-2 py-0.5 rounded text-[10px] font-mono text-zinc-300 bg-zinc-900 border border-zinc-800"
+                            className="px-2 py-0.5 rounded text-[10px] font-mono leading-relaxed text-zinc-300 bg-zinc-900 border border-zinc-800"
                           >
                             {mod}
                           </span>
