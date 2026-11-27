@@ -18,7 +18,7 @@ import {
 export default function Projects({ onSelectProject }) {
   const [filter, setFilter] = useState('All');
 
-  const categories = ['All', 'AI & Full-Stack', 'Computer Vision & NLP', 'Generative AI & LLMs'];
+  const categories = ['All', 'AI & Full-Stack', 'Computer Vision & NLP', 'Generative AI & LLMs', 'NLP & Deep Learning'];
 
   const filteredProjects = filter === 'All'
     ? projectsData

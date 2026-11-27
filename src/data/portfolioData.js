@@ -179,30 +179,35 @@ export const projectsData = [
   {
     id: "hate-speech-moderation",
     title: "Deep Learning Hate Speech Moderation System",
-    subtitle: "Contextual & Obfuscated Content Filter",
+    subtitle: "Transformer-Based Binary Classification on Imbalanced Social Data (BERT + CNN)",
     category: "NLP & Deep Learning",
     featured: false,
     badge: "Hybrid CNN-Transformer",
     keyMetric: { value: "0.98", label: "Weighted F1 Score" },
-    period: "2023",
+    period: "2026",
     tech: [
       "Python",
       "BERT",
       "CNN",
+      "HuggingFace Transformers",
       "PyTorch",
-      "NLP"
+      "TensorFlow",
+      "Scikit-learn",
+      "Jupyter Notebook"
     ],
     description:
-      "A hybrid deep learning model crafted to flag subtle and adversarial hate speech using n-gram convolutional filters on top of deep transformer embeddings.",
+      "A transformer-based hate speech detection system benchmarked against SVM + TF-IDF and GloVe + BiLSTM on the severely imbalanced Twitter Sentiment Analysis (TSA) dataset (~7% minority class).",
     points: [
-      "Developed a BERT + CNN hybrid deep learning model for detecting implicit and obfuscated hate speech, combining contextual embeddings with CNN-based local feature extraction.",
-      "Achieved 0.90 Macro-F1 and 0.98 Weighted F1, rigorously evaluated using precision, recall, F1-score, and confusion-matrix analysis."
+      "Implemented and compared three distinct paradigms—SVM + TF-IDF, GloVe + BiLSTM, and a hybrid BERT + CNN—for automated binary hate speech classification on the Twitter Sentiment Analysis (TSA) corpus.",
+      "Selected the BERT + CNN architecture for its superior contextual handling and minority-class detection, combining transformer embeddings with convolutional n-gram feature extraction.",
+      "Addressed severe class imbalance (~7% positive hate-speech class) by prioritizing Macro-F1 and Weighted-F1 alongside precision, recall, and confusion-matrix analysis, achieving 0.90 Macro-F1 and 0.98 Weighted F1."
     ],
-    githubUrl: contactConfig.socials.github.url,
+    githubUrl: "https://github.com/YasaraD/A-Transformer-Based-Deep-Learning-Approach-for-Hate-Speech-Detection",
     metricsList: [
       { name: "Weighted F1 Score", score: "0.98" },
       { name: "Macro-F1 Score", score: "0.90" },
-      { name: "Architecture", score: "BERT Contextual + CNN N-Gram" }
+      { name: "Architecture", score: "BERT Contextual + CNN N-Gram" },
+      { name: "Benchmarked Models", score: "SVM+TF-IDF vs BiLSTM vs BERT+CNN" }
     ]
   }
 ];
