@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   Mail,
   Phone,
-  MapPin,
   Copy,
   Check,
   Send,
@@ -13,8 +11,7 @@ import {
   MessageCircle,
   Download,
   FileText,
-  Sparkles,
-  ExternalLink
+  Sparkles
 } from 'lucide-react';
 import { contactConfig, createMailtoLink } from '../data/contactConfig';
 
@@ -25,7 +22,7 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'Graduate AI / ML Role Inquiry',
+    subject: 'Graduate AI / ML Opportunity',
     message: '',
   });
 
@@ -76,18 +73,18 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-24 border-t border-zinc-800/60 bg-[#09090b]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         
         {/* Section Header */}
         <div className="flex flex-col items-start mb-14">
-          <div className="text-xs uppercase tracking-widest text-sky-400 font-mono font-medium mb-2">
+          <div className="text-xs sm:text-sm uppercase tracking-widest text-sky-400 font-mono font-medium mb-2">
             06 / Get In Touch
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Let's Connect & Build.
+          <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Let's Connect &amp; Build.
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">
-            Whether you are hiring for an AI/ML graduate role, seeking a full-stack engineer, or looking to collaborate—reach out directly through any channel below.
+          <p className="text-zinc-400 text-base sm:text-lg mt-2 max-w-2xl">
+            Whether you are hiring for an AI/ML or Data Analytics graduate role, or looking to collaborate—reach out directly through any channel below.
           </p>
         </div>
 
@@ -107,7 +104,7 @@ export default function Contact() {
                 </span>
               </div>
 
-              <div className="text-sm sm:text-base font-semibold text-white break-all mb-4 font-mono">
+              <div className="text-base sm:text-lg font-semibold text-white break-all mb-4 font-mono">
                 {contactConfig.email.address}
               </div>
 
@@ -115,16 +112,16 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-200 hover:text-white hover:border-zinc-700 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white hover:border-zinc-700 transition-colors"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-4 h-4 text-emerald-400" />
                       <span className="text-emerald-400">Copied to Clipboard!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                      <Copy className="w-4 h-4 text-zinc-400" />
                       <span>Copy Email</span>
                     </>
                   )}
@@ -132,10 +129,10 @@ export default function Contact() {
 
                 <a
                   href={contactConfig.email.mailto}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs font-medium text-sky-400 hover:bg-sky-500/20 transition-colors"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs sm:text-sm font-medium text-sky-400 hover:bg-sky-500/20 transition-colors"
                 >
                   <span>Open Mail App</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
             </div>

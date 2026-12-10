@@ -24,8 +24,8 @@ A personal portfolio website inspired by the award-winning **Matthew Personal Po
   - **Wisdom Business Academy** (CIMA Certificate in Business Accounting)
   - **Richmond College, Galle** (Primary & Secondary Education, Varsity Baseball, Badminton, Football, IT & Science Societies)
   - **Google Data Analytics Professional Certificate** (Coursera)
-  - **Verified Industry References** (GTN Technologies & IFS R&D)
 - **Interactive Contact**: One-click copy email button with toast feedback, direct email form, direct calling link, and social profiles.
+- **Command Palette**: Press `Ctrl+K` / `Cmd+K` to jump to sections, open projects, copy the email, or download the CV.
 
 ---
 
@@ -67,12 +67,20 @@ src/data/contactConfig.js
 
 You can update any of the following in **one place** without touching component code:
 - **Email**: `email.address` & `email.mailto`
-- **Phone**: `phone.display`, `phone.tel`, & `phone.whatsappUrl`
+- **Phone**: `phone.display`, `phone.raw`, & `phone.tel`
 - **GitHub**: `socials.github.url`
 - **LinkedIn**: `socials.linkedin.url`
 - **WhatsApp**: `socials.whatsapp.url`
 - **Resume/CV**: `resume.url` & `resume.available`
-- **Kaggle / Hugging Face**: `socials.kaggle.url` & `socials.huggingface.url`
 
 Any update made here automatically updates the **Navbar**, **Hero Section**, **Contact Section**, **Footer**, and **Project Case Study Modals**!
 
+---
+
+## 🌐 Deploying to GitHub Pages
+
+Deployment is automated by [.github/workflows/deploy.yml](.github/workflows/deploy.yml): every push to `main` builds the site with Vite and publishes `dist/` to GitHub Pages.
+
+One-time setup: in the repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+
+The live site is served at `https://yasarad.github.io/YasaraD-Portfolio-/`. Vite's `base: './'` keeps asset paths relative, so it works under this sub-path.

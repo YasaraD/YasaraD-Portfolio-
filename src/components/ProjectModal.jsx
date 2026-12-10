@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Github, CheckCircle2, Cpu, BarChart2, Layers, Mail, ArrowUpRight } from 'lucide-react';
+import { X, Github, CheckCircle2, Cpu, BarChart2, Layers, Mail, ArrowUpRight } from 'lucide-react';
 import { contactConfig, createMailtoLink } from '../data/contactConfig';
 
 export default function ProjectModal({ project, onClose }) {

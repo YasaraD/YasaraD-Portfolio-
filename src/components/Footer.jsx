@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Phone, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Mail, Phone, MessageCircle } from 'lucide-react';
 import { contactConfig } from '../data/contactConfig';
 
 export default function Footer() {
@@ -8,8 +8,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="py-14 border-t border-zinc-800/80 bg-[#09090b] text-zinc-500 text-xs">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+    <footer className="py-14 border-t border-zinc-800/80 bg-[#09090b] text-zinc-500 text-xs sm:text-sm">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         
         {/* Top Footer Row */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-900">
@@ -21,7 +21,7 @@ export default function Footer() {
             </div>
             <span className="hidden sm:inline text-zinc-700">•</span>
             <span className="text-zinc-400">
-              First Class Honours • University of Westminster
+              BSc (Hons) Computer Science • University of Westminster
             </span>
           </div>
 
@@ -92,9 +92,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Attribution & Navigation Notes */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
           <div>
-            © {new Date().getFullYear()} {contactConfig.name}. Designed & Developed for AI / ML & Software Engineering.
+            © {new Date().getFullYear()} {contactConfig.name}. Engineered for AI, ML &amp; Data Analytics. <span className="hidden sm:inline text-zinc-600">· Press Ctrl+K for quick index</span>
           </div>
           <div className="flex items-center gap-4">
             <a href="#about" className="hover:text-zinc-300 transition-colors">About</a>

@@ -22,6 +22,7 @@ export default {
         }
       },
       fontFamily: {
+        display: ['Inter Tight', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },

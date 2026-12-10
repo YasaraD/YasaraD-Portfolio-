@@ -14,7 +14,7 @@ export const personalInfo = {
   whatsapp: contactConfig.socials.whatsapp.url,
   resume: contactConfig.resume,
   contacts: contactConfig,
-  photo: "/yasara.jpg",
+  photo: "./yasara.jpg",
   status: contactConfig.status,
   summary:
     "First Class Honours Computer Science graduate from the University of Westminster through Informatics Institute of Technology (IIT), with over one year of industry experience across Machine Learning, Software Engineering, and IT. Skilled in Python, PyTorch, HuggingFace Transformers, Power BI, and end-to-end ML development from data processing to deployment. Experienced in building ML solutions, full-stack applications, and client-facing systems. Seeking a graduate role in Data Science, Machine Learning Engineering, or Data Analytics.",
@@ -252,7 +252,7 @@ export const educationData = [
     degree: "BSc (Hons) Computer Science",
     period: "Sep 2022 – Sep 2026",
     honours: "First Class Honours",
-    badge: "First Class",
+    badge: "Undergraduate Degree",
     description: "Specialized in advanced computing, machine learning, and high-performance software engineering with top-tier academic standing.",
     modules: [
       "Applied AI",
@@ -281,12 +281,13 @@ export const educationData = [
   },
   {
     institution: "Richmond College, Galle",
-    degree: "Primary and Secondary Education",
+    degree: "Primary and Secondary Education (Physical Science Stream)",
     period: "Jan 2008 – Jun 2021",
-    honours: "Alumnus",
+    honours: "G.C.E. A/L: C, 2S (Physical Science Stream)",
     badge: "College Foundation",
     description: "One of Sri Lanka's most prestigious and historic national colleges, recognized for excellence in academics, sportsmanship, and leadership.",
     highlights: [
+      "G.C.E. Advanced Level (Physical Science Stream): Achieved C and 2S passes.",
       "Represented Richmond College in Baseball, Badminton, and Football.",
       "Active member of the IT Society and Science Society."
     ]

@@ -19,6 +19,7 @@ export const contactConfig = {
     display: "Colombo, Sri Lanka",
     city: "Colombo",
     country: "Sri Lanka",
+    relocation: "Open to Remote & Relocation",
   },
 
   /* ── Email ────────────────────────────────────────────────── */
@@ -38,7 +39,7 @@ export const contactConfig = {
   /* ── CV / Resume ──────────────────────────────────────────── */
   resume: {
     available: true,
-    url: "/Yasara_Dissanayake_CV.pdf",
+    url: "./Yasara_Dissanayake_CV.pdf",
     requestSubject: "CV Request — Yasara Dissanayake",
   },
 
@@ -47,11 +48,13 @@ export const contactConfig = {
     github: {
       label: "GitHub",
       username: "YasaraD",
+      handle: "@YasaraD",
       url: "https://github.com/YasaraD",
     },
     linkedin: {
       label: "LinkedIn",
       username: "yasara-dissanayake",
+      handle: "in/yasara-dissanayake",
       url: "https://www.linkedin.com/in/yasara-dissanayake/",
     },
     whatsapp: {
@@ -91,10 +94,12 @@ export function createMailtoLink(subjectOrOptions, body = "", senderName = "", s
     }
   }
 
-  const params = new URLSearchParams();
-  if (subject) params.set("subject", subject);
-  if (bodyText) params.set("body", bodyText);
-  const qs = params.toString();
+  // Use encodeURIComponent (not URLSearchParams) so spaces become %20 —
+  // many mail clients show URLSearchParams' "+" literally in mailto links.
+  const params = [];
+  if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+  if (bodyText) params.push(`body=${encodeURIComponent(bodyText)}`);
+  const qs = params.join("&");
   return `mailto:${to}${qs ? `?${qs}` : ""}`;
 }
 

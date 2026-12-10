@@ -6,22 +6,26 @@
   :root {
     color-scheme: dark;
   }
-  
+
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }
-  
+
   body {
     background-color: #09090b;
     color: #f4f4f5;
     overflow-x: hidden;
   }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Inter Tight', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
 }
 
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -30,73 +34,103 @@
 
 ::-webkit-scrollbar-thumb {
   background: #27272a;
-  border-radius: 4px;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #38bdf8;
 }
 
-/* Engineering Dot Grid Background (Subtle & Architecturally Precise) */
+/* Subtle architectural grain overlay for tactile depth */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Engineering Dot Grid Background */
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 /* Linear Blueprint Grid */
 .bg-blueprint-grid {
   background-size: 40px 40px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-/* Infinite Marquee Animation for Tech Ticker */
+/* Dual-direction Infinite Marquee */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
 
-.animate-marquee {
-  display: flex;
-  width: 200%;
-  animation: marquee 28s linear infinite;
+@keyframes marquee-rev {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
 }
 
-.animate-marquee:hover {
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee-rev {
+  display: flex;
+  width: max-content;
+  animation: marquee-rev 38s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-rev:hover {
   animation-play-state: paused;
 }
 
-/* Subtle Card Glow & Spotlight */
-.interactive-card {
+/* Live signal / telemetry wave bars */
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.animate-wave-1 { animation: waveBar 1.1s ease-in-out infinite; transform-origin: bottom; }
+.animate-wave-2 { animation: waveBar 1.1s ease-in-out 0.2s infinite; transform-origin: bottom; }
+.animate-wave-3 { animation: waveBar 1.1s ease-in-out 0.4s infinite; transform-origin: bottom; }
+
+/* Terminal cursor blink */
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-cursor {
+  animation: cursorBlink 1.05s steps(1) infinite;
+}
+
+/* Mouse-tracked radial spotlight surface (uses --mouse-x / --mouse-y) */
+.spotlight-surface {
   position: relative;
-  background-color: #121215;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --mouse-x: -999px;
+  --mouse-y: -999px;
 }
 
-.interactive-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+.spotlight-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    520px circle at var(--mouse-x) var(--mouse-y),
+    rgba(56, 189, 248, 0.09),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Glassmorphism helpers */
-.glass-panel {
-  background: rgba(18, 18, 21, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-pill {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.glass-pill:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
+.spotlight-surface:hover::before {
+  opacity: 1;
 }
